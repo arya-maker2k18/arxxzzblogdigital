@@ -2,279 +2,786 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Sedang Dalam Pemeliharaan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARXXZZ SETYA — Konten Kreator Lirik Musik & Digital Seller</title>
+<meta name="description" content="Portofolio pribadi ARXXZZ SETYA, konten kreator lirik musik dan penyedia kebutuhan digital dari Semarang, Jawa Tengah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root{
-    --red:#e10b25;
-    --red2:#ff3b4e;
-    --white:#ffffff;
-    --ink:#0a0a0c;
-    --muted:#a3a3ab;
-    --line:rgba(255,255,255,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    min-height:100vh;
-    background:
-      radial-gradient(55% 45% at 50% 0%,rgba(225,11,37,.28),transparent 70%),
-      radial-gradient(40% 35% at 100% 100%,rgba(225,11,37,.12),transparent 70%),
-      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
-      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
-      #050506;
-    color:var(--white);
-    font-family:'Space Grotesk',system-ui,sans-serif;
-    line-height:1.6;
-    display:flex;align-items:center;justify-content:center;
-    padding:40px 18px;
-  }
-  body::before{
-    content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:5;
-    background:linear-gradient(90deg,var(--red) 50%,var(--white) 50%);
-  }
-  main{width:100%;max-width:600px;text-align:center}
+:root{
+  /* PALET WARNA DIPERBARUI: SKY BLUE THEME */
+  --bg:#050a12; 
+  --bg2:#0a1428;
+  --card:rgba(14, 28, 56, 0.4);
+  --line:rgba(56, 189, 248, 0.15);
+  --txt:#f8fafc;
+  --muted:#94a3b8;
+  --primary:#38bdf8; /* Biru Muda Langit */
+  --secondary:#818cf8; /* Indigo */
+  --accent:#06b6d4; /* Cyan */
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
 
-  /* panggung animasi */
-  .stage{
-    position:relative;
-    border:1px solid var(--line);
-    border-radius:26px;
-    padding:26px 14px 8px;
-    background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 60%);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 30px 80px rgba(225,11,37,.18),inset 0 1px 0 rgba(255,255,255,.12);
-    margin-bottom:30px;
-    overflow:hidden;
-  }
-  .stage::after{
-    content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
-    background:linear-gradient(90deg,transparent,var(--red2),transparent);
-  }
-  .pill{
-    position:absolute;top:14px;left:16px;
-    display:flex;align-items:center;gap:8px;
-    font-size:.78rem;font-weight:500;color:#e8e8ec;
-    padding:5px 12px;border-radius:99px;
-    background:rgba(0,0,0,.45);border:1px solid var(--line);
-  }
-  .pill i{width:7px;height:7px;border-radius:50%;background:var(--red2);animation:pulse 1.2s ease-in-out infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,78,.7)}50%{box-shadow:0 0 0 6px rgba(255,59,78,0)}}
-  .stage svg{width:100%;height:auto;display:block;overflow:visible}
+/* ================= LOADER ANIMATION ================= */
+.loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+.loader.hidden{
+  opacity:0;
+  visibility:hidden;
+}
+.loader-content{
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+}
+.loader-icons{
+  display:flex;gap:15px;margin-bottom:20px;
+}
+.l-icon{
+  width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(56, 189, 248, 0.05);
+  border:1px solid rgba(56, 189, 248, 0.2);
+  box-shadow:0 0 20px rgba(56, 189, 248, 0.15);
+  animation:floatIcon 3s ease-in-out infinite alternate;
+}
+.l-icon:nth-child(2){animation-delay:0.5s;}
+.l-icon:nth-child(3){animation-delay:1s;}
+.l-icon svg{width:22px;height:22px;fill:none;stroke:#f8fafc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+@keyframes floatIcon{from{transform:translateY(0);}to{transform:translateY(-10px);}}
 
-  h1{
-    font-family:'Orbitron',sans-serif;
-    font-weight:900;
-    font-size:clamp(1.3rem,5vw,1.95rem);
-    line-height:1.3;
-    letter-spacing:.015em;
-    text-shadow:0 0 28px rgba(225,11,37,.55);
-    margin-bottom:12px;
-  }
-  .lead{color:var(--muted);max-width:46ch;margin:0 auto 24px}
+.loader-text{
+  font-size:2rem;font-weight:800;line-height:1.2;letter-spacing:.02em;
+  display:flex;flex-direction:column;gap:10px;margin-bottom:15px;
+}
+.word-row{display:flex;gap:10px;justify-content:center;align-items:center; min-height: 40px;}
+.word{
+  opacity:0;transform:translateY(20px);display:inline-block;
+  animation:fadeUpWord 0.8s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.text-blue{color:#f8fafc;}
+.text-grad{
+  background:linear-gradient(100deg, #38bdf8, #818cf8);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
-  .progress{max-width:330px;margin:0 auto 34px}
-  .progress .row{display:flex;justify-content:space-between;font-size:.82rem;color:#d4d4da;margin-bottom:8px}
-  .track{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-  .track i{
-    display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,var(--red),var(--red2) 70%,#fff);
-    box-shadow:0 0 14px rgba(255,59,78,.7);
-  }
+/* Timing Animasi Berurutan untuk Welcome */
+.word:nth-child(1){animation-delay:0.5s;}
+.word:nth-child(2){animation-delay:1s;}
+.word:nth-child(3){animation-delay:1.5s;}
 
-  /* kolom CS kecil */
-  .cs{
-    display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
-    padding:12px 20px;border-radius:14px;
-    background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 60%);
-    border:1px solid var(--line);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 10px 30px rgba(225,11,37,.15),inset 0 1px 0 rgba(255,255,255,.1);
-    font-size:.92rem;
-  }
-  .cs span{color:var(--muted)}
-  .cs a{color:var(--white);font-weight:600;text-decoration:none;border-bottom:1px solid var(--red2);transition:color .2s ease}
-  .cs a:hover{color:var(--red2)}
-  .cs a:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
-  footer{margin-top:26px;font-size:.8rem;color:#66666d}
+@keyframes fadeUpWord{to{opacity:1;transform:translateY(0);}}
 
-  /* ===== animasi robot ===== */
-  .bob{animation:bob 2.6s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  .arm1{transform-origin:186px 165px;animation:a1 1.6s ease-in-out infinite}
-  @keyframes a1{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-  .arm2{transform-origin:222px 185px;animation:a2 1.6s ease-in-out infinite}
-  @keyframes a2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
-  .driver{animation:push .8s ease-in-out infinite alternate}
-  @keyframes push{from{transform:translateX(-1px)}to{transform:translateX(5px)}}
-  .armL{transform-origin:94px 165px;animation:aL 3.2s ease-in-out infinite}
-  @keyframes aL{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-6deg)}}
-  .screw{transform-origin:312px 131px;animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .eyes{animation:look 5s ease-in-out infinite}
-  @keyframes look{0%,35%{transform:translateX(3px)}55%,80%{transform:translateX(-1px)}100%{transform:translateX(3px)}}
-  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-  @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-  .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}
-  @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-  .beat{stroke-dasharray:100;animation:beat 1.8s linear infinite}
-  @keyframes beat{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
-  .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
-  .eq:nth-child(2){animation-delay:.2s}.eq:nth-child(3){animation-delay:.5s}.eq:nth-child(4){animation-delay:.1s}
-  @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-  .warn{animation:warn 1s steps(1) infinite}
-  @keyframes warn{0%,49%{opacity:1}50%,100%{opacity:.15}}
-  .led{animation:led 1.4s ease-in-out infinite}
-  @keyframes led{0%,100%{opacity:.3}50%{opacity:1}}
-  .flow{stroke-dasharray:6 8;animation:flow 1s linear infinite}
-  @keyframes flow{to{stroke-dashoffset:-28}}
-  .gear{animation:spin 14s linear infinite}
-  .gear.r{animation-direction:reverse;animation-duration:9s}
-  .spark{opacity:0;animation:fly .8s ease-out infinite}
-  .spark:nth-of-type(2){animation-delay:.2s}.spark:nth-of-type(3){animation-delay:.4s}.spark:nth-of-type(4){animation-delay:.6s}
-  @keyframes fly{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+/* Kursor Mengetik */
+.cursor{
+  display:inline-block;width:3px;height:1.1em;
+  background-color:var(--primary);
+  margin-left:4px;vertical-align:text-bottom;
+  animation:blinkCursor 0.75s step-end infinite;
+}
+@keyframes blinkCursor{50%{opacity:0;}}
 
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+.loader-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 24px;border-radius:12px;
+  background:rgba(56, 189, 248, 0.08);
+  border:1px solid rgba(56, 189, 248, 0.2);
+  color:#94a3b8;font-size:0.9rem;font-weight:600;text-decoration:none;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUpWord 0.8s cubic-bezier(.2,.7,.3,1) 4.2s forwards;
+  transition:all 0.3s;
+}
+.loader-btn:hover{
+  background:rgba(56, 189, 248, 0.15);
+  border-color:rgba(56, 189, 248, 0.4);
+  color:#f8fafc;
+}
+.loader-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+
+
+/* ---------- BACKGROUND DECOR ---------- */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(700px 500px at 15% -10%, rgba(56, 189, 248, 0.15), transparent 60%),
+    radial-gradient(600px 500px at 90% 10%, rgba(129, 140, 248, 0.1), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(6, 182, 212, 0.05), transparent 60%);
+  pointer-events:none;
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+  pointer-events:none;
+}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1150px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;scroll-margin-top:80px}
+.eyebrow{
+  display:inline-block;
+  font-size:.78rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:14px;
+}
+h2{
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  font-weight:800;line-height:1.15;letter-spacing:-.02em;
+  margin-bottom:16px;
+}
+.lead{color:var(--muted);max-width:640px;font-size:1.02rem}
+.grad{
+  background:linear-gradient(100deg, var(--primary), var(--secondary));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ---------- NAVBAR ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.scrolled{
+  background:rgba(5, 10, 18, .8);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom-color:var(--line);
+}
+.nav-inner{max-width:1150px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.22rem;letter-spacing:.04em;text-decoration:none;color:#fff}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:.94rem;font-weight:500;
+  padding:9px 15px;border-radius:99px;transition:.22s;
+}
+.nav-links a:hover{color:#fff;background:rgba(56, 189, 248, .1)}
+.nav-links a.nav-cta{
+  background:var(--primary);
+  color:#fff;font-weight:600;
+  box-shadow:0 6px 22px -8px rgba(56, 189, 248, .8);
+}
+.nav-links a.nav-cta:hover{background:#0ea5e9;filter:brightness(1.1)}
+.burger{
+  display:none;flex-direction:column;gap:5px;justify-content:center;
+  width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(56, 189, 248, .05);cursor:pointer;padding:0 11px;
+}
+.burger span{display:block;height:2px;width:100%;background:#fff;border-radius:2px;transition:.28s}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:130px 0 90px;position:relative;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  gap:60px;align-items:center;width:100%;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.82rem;font-weight:600;color:#e2e8f0;
+  background:rgba(56, 189, 248, .08);
+  border:1px solid rgba(56, 189, 248, .2);
+  padding:7px 15px;border-radius:99px;margin-bottom:26px;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 0 rgba(6, 182, 212, .7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  70%{box-shadow:0 0 0 9px rgba(6, 182, 212, 0)}
+  100%{box-shadow:0 0 0 0 rgba(6, 182, 212, 0)}
+}
+.hero h1{
+  font-size:clamp(2.3rem,6.2vw,4.2rem);
+  font-weight:800;line-height:1.06;letter-spacing:-.03em;
+  margin-bottom:22px;
+}
+.hero p.sub{
+  font-size:clamp(1rem,2vw,1.15rem);
+  color:var(--muted);max-width:520px;margin-bottom:34px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 28px;border-radius:99px;
+  font-size:.95rem;font-weight:600;text-decoration:none;
+  transition:transform .25s, box-shadow .25s, background .25s, color .25s;
+  border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;box-shadow:0 10px 30px -10px rgba(56, 189, 248, .8);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 35px -10px rgba(56, 189, 248, 1);background:#0ea5e9}
+.btn-ghost{
+  background:rgba(56, 189, 248, .05);
+  border-color:rgba(56, 189, 248, .3);color:#fff;
+}
+.btn-ghost:hover{background:rgba(56, 189, 248, .15);transform:translateY(-3px)}
+.mini-stats{display:flex;flex-wrap:wrap;gap:34px}
+.mini-stats .num{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.mini-stats .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+/* avatar card */
+.avatar-card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(56, 189, 248, .08),rgba(255,255,255,.01));
+  border:1px solid rgba(56, 189, 248, .2);
+  border-radius:26px;
+  padding:34px 28px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  box-shadow:0 40px 80px -50px rgba(56, 189, 248, .5);
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.avatar{
+  width:132px;height:132px;border-radius:50%;
+  margin:0 auto 22px;
+  display:grid;place-items:center;
+  overflow:hidden; /* Penting agar gambar tidak keluar lingkaran */
+  background:linear-gradient(135deg,#38bdf8,#818cf8); /* Fallback jika gambar error */
+  box-shadow:0 0 0 6px rgba(56, 189, 248, .1), 0 22px 50px -20px rgba(129, 140, 248, .6);
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover; /* Memastikan gambar proporsional memenuhi lingkaran */
+}
+.avatar-card h3{font-size:1.28rem;font-weight:700;letter-spacing:.01em;margin-bottom:4px}
+.avatar-card .role{font-size:.87rem;color:var(--muted);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{
+  font-size:.75rem;font-weight:600;color:#e2e8f0;
+  background:rgba(56, 189, 248, .1);
+  border:1px solid rgba(56, 189, 248, .2);
+  padding:5px 12px;border-radius:99px;
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.about-text strong{color:#fff;font-weight:600}
+.data-list{list-style:none;display:grid;gap:2px;margin-top:26px}
+.data-list li{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:14px 4px;border-bottom:1px dashed rgba(56, 189, 248, .2);
+  font-size:.95rem;
+}
+.data-list li span:first-child{color:var(--muted)}
+.data-list li span:last-child{font-weight:600;text-align:right}
+.info-box{
+  background:linear-gradient(160deg,rgba(56, 189, 248, .1),rgba(14, 28, 56, .4));
+  border:1px solid rgba(56, 189, 248, .2);
+  border-radius:var(--radius);
+  padding:30px;
+}
+.info-box h4{font-size:1.05rem;margin-bottom:14px;font-weight:700}
+.info-box p{font-size:.93rem;color:var(--muted);margin-bottom:10px}
+.info-box .hl{color:var(--accent);font-weight:600}
+
+/* ---------- CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:48px}
+.card{
+  position:relative;
+  background:rgba(14, 28, 56, .4);
+  border:1px solid rgba(56, 189, 248, .15);
+  border-radius:var(--radius);
+  padding:30px 26px;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+  overflow:hidden;
+}
+a.card{display:block;text-decoration:none;color:inherit}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(400px 180px at 50% -20%, rgba(56, 189, 248, .2), transparent 70%);
+  opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(56, 189, 248, .4);box-shadow:0 30px 60px -40px rgba(56, 189, 248, .5)}
+.card:hover::before{opacity:1}
+.card-icon{
+  width:54px;height:54px;border-radius:15px;
+  display:grid;place-items:center;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(56, 189, 248, .15),rgba(6, 182, 212, .1));
+  border:1px solid rgba(56, 189, 248, .3);
+  transition:border-color .3s, box-shadow .3s, transform .3s;
+}
+.card-icon svg{width:27px;height:27px;display:block}
+.card:hover .card-icon{
+  border-color:rgba(6, 182, 212, .5);
+  box-shadow:0 0 28px -8px rgba(56, 189, 248, .8);
+  transform:translateY(-2px);
+}
+.card h3{font-size:1.12rem;font-weight:700;margin-bottom:10px;color:#fff}
+.card p{font-size:.92rem;color:var(--muted)}
+.card .tag{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:18px;
+  font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);
+}
+.card .tag .arw{display:inline-block;transition:transform .25s}
+.card:hover .tag .arw{transform:translateX(5px)}
+
+/* ---------- SOCIAL ---------- */
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:46px}
+.social{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 22px;border-radius:16px;
+  background:rgba(14, 28, 56, .4);
+  border:1px solid rgba(56, 189, 248, .15);
+  text-decoration:none;
+  transition:transform .28s,background .28s,border-color .28s;
+}
+.social:hover{transform:translateY(-4px);background:rgba(56, 189, 248, .1);border-color:rgba(6, 182, 212, .4)}
+.social .ico{
+  width:44px;height:44px;flex:0 0 44px;border-radius:12px;
+  display:grid;place-items:center;
+  background:rgba(56, 189, 248, .1);border:1px solid rgba(56, 189, 248, .2);
+}
+.social .ico svg{width:21px;height:21px;fill:#fff}
+.social .ico svg.stroke{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social .sname{font-weight:700;font-size:.96rem;line-height:1.3;color:#fff}
+.social .shandle{font-size:.82rem;color:var(--muted)}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid rgba(56, 189, 248, .15);
+  padding:44px 0 40px;
+  text-align:center;
+  background:rgba(5, 10, 18, .5);
+}
+footer p{font-size:.87rem;color:var(--muted)}
+footer .fname{font-weight:800;color:#fff;font-size:1rem;margin-bottom:6px;letter-spacing:.03em}
+.footer-mail{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:16px;
+  font-size:.92rem;font-weight:600;color:var(--accent);
+  text-decoration:none;
+}
+.footer-mail:hover{text-decoration:underline}
+.footer-mail svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- REVEAL ANIMATION ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .avatar-card{max-width:380px;margin:0 auto;animation:none}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:820px){
+  .burger{display:flex}
+  .nav-links{
+    position:fixed;top:74px;left:16px;right:16px;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:rgba(5, 10, 18, .97);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(56, 189, 248, .2);border-radius:18px;
+    padding:14px;
+    opacity:0;transform:translateY(-14px);pointer-events:none;
+    transition:opacity .28s,transform .28s;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.9);
   }
-  @media (max-width:440px){
-    .pill{font-size:.7rem}
-  }
+  .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+  .nav-links a{display:block;padding:13px 16px;font-size:1rem}
+  .nav-links a.nav-cta{text-align:center;margin-top:6px}
+  section{padding:80px 0}
+  .mini-stats{gap:26px}
+  .loader-text{font-size:1.6rem;}
+}
+@media(max-width:520px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:14px 18px}
+  .avatar{width:110px;height:110px;}
+  .btn{padding:13px 22px;font-size:.9rem}
+  .word-row{flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<main>
-  <div class="stage">
-    <div class="pill"><i></i>Server dalam perbaikan</div>
-    <svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Robot membawa obeng sedang memperbaiki server">
-      <defs>
-        <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9ccd4"/></linearGradient>
-        <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#202026"/><stop offset="1" stop-color="#09090b"/></linearGradient>
-        <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b4e"/><stop offset="1" stop-color="#b2081b"/></linearGradient>
-        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
 
-      <!-- gigi roda latar -->
-      <g fill="none" stroke="#e10b25" opacity=".4">
-        <g class="gear" style="transform-origin:44px 56px"><circle cx="44" cy="56" r="22" stroke-width="7" stroke-dasharray="6 5.5"/><circle cx="44" cy="56" r="10" stroke="#fff" stroke-width="1.5" opacity=".5"/></g>
-        <g class="gear r" style="transform-origin:80px 26px"><circle cx="80" cy="26" r="13" stroke-width="5" stroke-dasharray="5 5.2"/></g>
-        <g class="gear r" style="transform-origin:440px 22px"><circle cx="440" cy="22" r="12" stroke-width="5" stroke-dasharray="5 4.4"/></g>
-      </g>
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-icons">
+      <div class="l-icon"><svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+      <div class="l-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="l-icon"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+    </div>
+    
+    <div class="loader-text">
+      <div class="word-row text-blue">
+        <span class="word">Welcome</span>
+        <span class="word">To</span>
+        <span class="word">Website</span>
+      </div>
+      <div class="word-row">
+        <!-- Wadah untuk animasi mengetik -->
+        <span class="text-grad" id="typewriter-text"></span><span class="cursor"></span>
+      </div>
+    </div>
 
-      <ellipse cx="230" cy="254" rx="205" ry="8" fill="rgba(255,255,255,.07)"/>
-
-      <!-- kabel data -->
-      <g fill="none" stroke-width="3" stroke-linecap="round">
-        <path d="M300 160 C 270 200, 250 230, 214 244" stroke="rgba(255,255,255,.18)"/>
-        <path class="flow" d="M300 160 C 270 200, 250 230, 214 244" stroke="#ff3b4e"/>
-      </g>
-
-      <!-- server -->
-      <rect x="290" y="42" width="140" height="200" rx="14" fill="url(#gs)" stroke="rgba(255,255,255,.16)"/>
-      <rect x="300" y="54" width="120" height="46" rx="8" fill="#101014" stroke="rgba(255,255,255,.08)"/>
-      <rect x="300" y="108" width="120" height="46" rx="8" fill="#14090b" stroke="#ff3b4e" stroke-opacity=".7" filter="url(#glow)"/>
-      <rect x="300" y="162" width="120" height="46" rx="8" fill="#101014" stroke="rgba(255,255,255,.08)"/>
-      <rect x="300" y="216" width="120" height="14" rx="6" fill="#0c0c0f" stroke="rgba(255,255,255,.06)"/>
-      <g fill="#fff" opacity=".85">
-        <rect class="eq" x="316" y="70" width="5" height="22" rx="2"/><rect class="eq" x="326" y="70" width="5" height="22" rx="2"/><rect class="eq" x="336" y="70" width="5" height="22" rx="2"/><rect class="eq" x="346" y="70" width="5" height="22" rx="2"/>
-        <rect class="eq" x="316" y="178" width="5" height="22" rx="2"/><rect class="eq" x="326" y="178" width="5" height="22" rx="2"/><rect class="eq" x="336" y="178" width="5" height="22" rx="2"/><rect class="eq" x="346" y="178" width="5" height="22" rx="2"/>
-      </g>
-      <circle class="led" cx="396" cy="68" r="3.5" fill="#fff"/><circle class="led" cx="408" cy="68" r="3.5" fill="#ff3b4e" style="animation-delay:.4s"/>
-      <circle class="warn" cx="396" cy="131" r="3.5" fill="#ff3b4e"/><circle class="led" cx="408" cy="131" r="3.5" fill="#fff" style="animation-delay:.7s"/>
-      <circle class="led" cx="396" cy="176" r="3.5" fill="#ff3b4e" style="animation-delay:.2s"/><circle class="led" cx="408" cy="176" r="3.5" fill="#fff" style="animation-delay:.9s"/>
-      <rect x="340" y="124" width="40" height="4" rx="2" fill="rgba(255,255,255,.14)"/>
-      <rect x="340" y="134" width="26" height="4" rx="2" fill="rgba(255,255,255,.1)"/>
-      <!-- baut -->
-      <g class="screw"><circle cx="312" cy="131" r="8" fill="#2a2a31" stroke="#fff" stroke-width="1.4"/><path d="M306 131h12M312 125v12" stroke="#ff3b4e" stroke-width="2" stroke-linecap="round"/></g>
-      <!-- percikan -->
-      <g fill="#fff" filter="url(#glow)">
-        <circle class="spark" cx="304" cy="128" r="2" style="--x:-16px;--y:-18px"/>
-        <circle class="spark" cx="304" cy="134" r="2" style="--x:-18px;--y:14px"/>
-        <circle class="spark" cx="306" cy="126" r="1.6" fill="#ff3b4e" style="--x:-6px;--y:-24px"/>
-        <circle class="spark" cx="306" cy="136" r="1.6" fill="#ff3b4e" style="--x:-8px;--y:22px"/>
-      </g>
-
-      <!-- robot -->
-      <g class="bob">
-        <!-- lengan kiri -->
-        <g class="armL">
-          <line x1="94" y1="165" x2="76" y2="204" stroke="#c9ccd4" stroke-width="12" stroke-linecap="round"/>
-          <circle cx="75" cy="207" r="7" fill="url(#gr)"/>
-        </g>
-        <!-- badan -->
-        <rect x="128" y="120" width="24" height="16" rx="4" fill="#8f929b"/>
-        <rect x="96" y="134" width="88" height="84" rx="24" fill="url(#gw)" stroke="rgba(0,0,0,.25)"/>
-        <rect x="96" y="196" width="88" height="9" fill="url(#gr)"/>
-        <rect x="112" y="150" width="56" height="32" rx="10" fill="#0b0b0e"/>
-        <path class="beat" pathLength="100" d="M118 166h10l5-10 8 20 6-14 4 4h12" fill="none" stroke="#ff3b4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-        <ellipse cx="118" cy="142" rx="14" ry="4" fill="#fff" opacity=".6"/>
-        <!-- track -->
-        <rect x="88" y="216" width="104" height="20" rx="10" fill="#17171c" stroke="rgba(255,255,255,.25)"/>
-        <g fill="#6b6d75"><circle cx="108" cy="226" r="4.5"/><circle cx="140" cy="226" r="4.5"/><circle cx="172" cy="226" r="4.5"/></g>
-        <!-- kepala -->
-        <line x1="140" y1="62" x2="140" y2="44" stroke="#9b9ea6" stroke-width="3" stroke-linecap="round"/>
-        <circle class="ring" cx="140" cy="40" r="5" fill="none" stroke="#ff3b4e" stroke-width="2"/>
-        <circle cx="140" cy="40" r="5" fill="#ff3b4e" filter="url(#glow)"/>
-        <circle cx="102" cy="94" r="7" fill="url(#gr)"/><circle cx="178" cy="94" r="7" fill="url(#gr)"/>
-        <rect x="104" y="62" width="72" height="62" rx="22" fill="url(#gw)" stroke="rgba(0,0,0,.25)"/>
-        <ellipse cx="128" cy="69" rx="18" ry="3.5" fill="#fff" opacity=".7"/>
-        <rect x="112" y="76" width="56" height="32" rx="16" fill="#07070a"/>
-        <g class="eyes" filter="url(#glow)">
-          <ellipse class="eye" cx="129" cy="91" rx="5" ry="6.5" fill="#ff3b4e"/>
-          <ellipse class="eye" cx="151" cy="91" rx="5" ry="6.5" fill="#ff3b4e"/>
-        </g>
-        <path d="M132 112q8 4 16 0" fill="none" stroke="#c9ccd4" stroke-width="2" stroke-linecap="round"/>
-        <!-- lengan kanan memegang obeng -->
-        <g class="arm1">
-          <line x1="186" y1="165" x2="222" y2="185" stroke="#d9dce2" stroke-width="13" stroke-linecap="round"/>
-          <circle cx="186" cy="165" r="9" fill="url(#gr)"/>
-          <g class="arm2">
-            <line x1="222" y1="185" x2="254" y2="140" stroke="#eef0f4" stroke-width="12" stroke-linecap="round"/>
-            <circle cx="222" cy="185" r="7" fill="url(#gr)"/>
-            <g class="driver">
-              <circle cx="257" cy="136" r="8" fill="#ff3b4e"/>
-              <rect x="258" y="127" width="22" height="14" rx="6" fill="url(#gr)" stroke="#fff" stroke-opacity=".5"/>
-              <rect x="266" y="127" width="3" height="14" fill="#fff" opacity=".7"/><rect x="272" y="127" width="3" height="14" fill="#fff" opacity=".7"/>
-              <rect x="280" y="129.5" width="18" height="3.4" rx="1.7" fill="#dfe1e6"/>
-              <rect x="296" y="129.8" width="4" height="2.8" rx="1" fill="#fff"/>
-            </g>
-          </g>
-        </g>
-      </g>
-    </svg>
+    <a href="https://www.arxxzstore.my.id" class="loader-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      arxxzstore.my.id
+    </a>
   </div>
+</div>
 
-  <h1>Mohon Maaf, Website Sedang Dalam Pemeliharaan</h1>
-  <p class="lead">Tim kami sedang memperbaiki server agar layanan kembali cepat dan stabil. Silakan kunjungi lagi beberapa saat lagi.</p>
-
-  <div class="progress" aria-hidden="true">
-    <div class="row"><span>Memperbaiki server</span><span id="pct">0%</span></div>
-    <div class="track"><i id="fill"></i></div>
+<!-- ================= NAVBAR ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">ARXXZZ<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#sosial">Sosial</a></li>
+      <li><a href="https://www.arxxzstore.my.id" class="nav-cta" target="_blank" rel="noopener">Order</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+</nav>
 
-  <div class="cs"><span>Cs Website Gmail</span><a href="mailto:arxxzzofficial@gmail.com?subject=CS%20Website">arxxzzofficial@gmail.com</a></div>
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span> Open for collab &amp; order</div>
+      <h1>Halo, saya<br><span class="grad">ARXXZZ SETYA</span></h1>
+      <p class="sub">
+        Konten kreator lirik musik &amp; penyedia kebutuhan digital dari Semarang, Jawa Tengah.
+        Bikin visual lirik yang estetik, sekaligus nyediain kebutuhan digital kamu.
+      </p>
+      <div class="btn-row">
+        <a href="#layanan" class="btn btn-primary">Lihat Layanan →</a>
+        <a href="#sosial" class="btn btn-ghost">Media Sosial</a>
+      </div>
+      <div class="mini-stats">
+        <div>
+          <div class="num grad">18</div>
+          <div class="lbl">Tahun</div>
+        </div>
+        <div>
+          <div class="num grad">3</div>
+          <div class="lbl">Platform</div>
+        </div>
+        <div>
+          <div class="num grad">SMG</div>
+          <div class="lbl">Asal Kota</div>
+        </div>
+      </div>
+    </div>
 
-  <footer>&copy; <span id="yr"></span> ARXXZZ. Semua hak dilindungi.</footer>
-</main>
+    <div class="avatar-card">
+      <div class="avatar">
+        <!-- ========================================== -->
+        <!-- GANTI LINK URL DI BAWAH DENGAN FOTO KAMU   -->
+        <!-- ========================================== -->
+        <img src="https://i.ibb.co.com/m5vLymX0/file-000000002d7482119c105b8d248dc8cd.png" alt="Foto Profil ARXXZZ SETYA">
+      </div>
+      <h3>ARXXZZ SETYA</h3>
+      <div class="role">Lyric Creator &amp; Digital Seller</div>
+      <div class="chips">
+        <span class="chip">Lirik Musik</span>
+        <span class="chip">Video Edit</span>
+        <span class="chip">Top Up &amp; Pulsa</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TENTANG ================= -->
+<section id="tentang">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Tentang Saya</span>
+        <h2>Kenalan dulu, <span class="grad">yuk.</span></h2>
+        <p>
+          Nama saya <strong>ARXXZZ SETYA</strong>, biasa dipanggil Arxxzz. Saya lahir dan besar di
+          <strong>Semarang, Jawa Tengah</strong>, dan sekarang berusia <strong>18 tahun</strong>.
+        </p>
+        <p>
+          Sehari-hari saya aktif sebagai <strong>konten kreator lirik musik</strong> — bikin video lirik
+          dengan visual yang rapi dan enak dilihat. Selain itu, saya juga menyediakan
+          <strong>kebutuhan digital</strong> lewat store pribadi saya.
+        </p>
+        <p>
+          Di luar itu saya suka eksplor hal baru soal editing, desain, dan tren konten.
+          Kalau kamu mau request lagu, jasa edit, atau order kebutuhan digital —
+          silakan langsung klik layanan di bawah.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="info-box">
+          <h4>Data Diri</h4>
+          <ul class="data-list">
+            <li><span>Nama</span><span>ARXXZZ SETYA</span></li>
+            <li><span>Asal</span><span>Semarang, Jawa Tengah</span></li>
+            <li><span>Umur</span><span>18 Tahun</span></li>
+            <li><span>Profesi</span><span>Konten Kreator &amp; Digital Seller</span></li>
+            <li><span>Fokus</span><span>Lirik Musik &amp; Kebutuhan Digital</span></li>
+            <li><span>Status</span><span class="hl">Open Order</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAYANAN ================= -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Layanan &amp; Promosi</span>
+      <h2>Apa aja yang bisa <span class="grad">kamu dapat?</span></h2>
+      <p class="lead">Tiga hal utama: request video lirik musik, kebutuhan digital terlengkap, dan kerja sama konten.</p>
+    </div>
+
+    <div class="cards">
+
+      <!-- 1. VIDEO LIRIK MUSIK -->
+      <a class="card reveal" href="https://sociabuzz.com/setyaaaqqq/tribe" target="_blank" rel="noopener">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gVideo" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset=".55" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <rect x="2.4" y="4.6" width="19.2" height="14.8" rx="4" stroke="url(#gVideo)" stroke-width="1.7"/>
+            <path d="M10.2 8.9v6.2l5.1-3.1z" fill="url(#gVideo)"/>
+            <path d="M6.4 4.6v14.8M17.6 4.6v14.8" stroke="url(#gVideo)" stroke-width="1.3" opacity=".35"/>
+            <circle cx="19.4" cy="4.6" r="1.9" fill="#050a12" stroke="url(#gVideo)" stroke-width="1.4"/>
+            <circle cx="19.4" cy="4.6" r=".7" fill="url(#gVideo)"/>
+          </svg>
+        </div>
+        <h3>Video Lirik Musik</h3>
+        <p>Request lagu atau jasa edit video lirik dengan visual estetik, animasi halus, dan tipografi rapi — seperti di video-video saya.</p>
+        <span class="tag">Request Lagu <span class="arw">→</span></span>
+      </a>
+
+      <!-- 2. KEBUTUHAN DIGITAL ANDA -->
+      <a class="card reveal" href="https://www.arxxzstore.my.id" target="_blank" rel="noopener">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gGame" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset=".55" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 8.4h8a4.3 4.3 0 0 1 4.22 5.12l-.62 3.1A2.95 2.95 0 0 1 16.75 18.6c-.92 0-1.63-.5-2.2-1.2l-.72-.9h-3.66l-.72.9c-.57.7-1.28 1.2-2.2 1.2a2.95 2.95 0 0 1-2.85-1.98l-.62-3.1A4.3 4.3 0 0 1 8 8.4Z" stroke="url(#gGame)" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M7.6 11.6v3.2M6 13.2h3.2" stroke="url(#gGame)" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="15.6" cy="12.3" r="1.05" fill="url(#gGame)"/>
+            <circle cx="18" cy="14.4" r="1.05" fill="url(#gGame)"/>
+          </svg>
+        </div>
+        <h3>Kebutuhan Digital Anda</h3>
+        <p>Layanan digital top up game, pulsa, data, token, e-tool, dan lainnya — terlengkap dan termurah di sini.</p>
+        <span class="tag">Kunjungi Website <span class="arw">→</span></span>
+      </a>
+
+      <!-- 3. ENDORSE & KOLABORASI -->
+      <a class="card reveal" href="#sosial">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gEnd" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset=".55" stop-color="#06b6d4"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <path d="M3.6 10.3v3.4a1.6 1.6 0 0 0 1.6 1.6h1.5l7.4 4V4.7l-7.4 4H5.2a1.6 1.6 0 0 0-1.6 1.6Z" stroke="url(#gEnd)" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M6.7 15.3v3.9a1.35 1.35 0 0 0 2.7 0v-2.7" stroke="url(#gEnd)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17.4 9.2a3.6 3.6 0 0 1 0 5.6" stroke="url(#gEnd)" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M20 6.8a6.8 6.8 0 0 1 0 10.4" stroke="url(#gEnd)" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+        <h3>Endorse &amp; Kolaborasi</h3>
+        <p>Kerja sama promosi produk atau brand lewat konten di TikTok, YouTube, dan Instagram. Bisa diskusi konsep dulu.</p>
+        <span class="tag">Open Collab <span class="arw">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOSIAL ================= -->
+<section id="sosial">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Media Sosial</span>
+      <h2>Follow &amp; <span class="grad">stay connected.</span></h2>
+      <p class="lead">Semua akun pakai username yang sama. Cari <strong>@arxxzzsetya</strong>.</p>
+    </div>
+
+    <div class="socials">
+      <a href="https://tiktok.com/@arxxzzsetya" class="social" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </div>
+        <div>
+          <div class="sname">TikTok</div>
+          <div class="shandle">@arxxzzsetya</div>
+        </div>
+      </a>
+
+      <a href="https://youtube.com/@arxxzzsetya" class="social" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+        </div>
+        <div>
+          <div class="sname">YouTube</div>
+          <div class="shandle">@arxxzzsetya</div>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/arxxzzsetya" class="social" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9a3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+        </div>
+        <div>
+          <div class="sname">Instagram</div>
+          <div class="shandle">@arxxzzsetya</div>
+        </div>
+      </a>
+
+      <a href="mailto:arxxzzofficial@gmail.com" class="social">
+        <div class="ico">
+          <svg class="stroke" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div>
+          <div class="sname">Gmail</div>
+          <div class="shandle">arxxzzofficial@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="fname">ARXXZZ SETYA</div>
+    <p>© <span id="year"></span> ARXXZZ SETYA — Semarang, Jawa Tengah.</p>
+    <a href="mailto:arxxzzofficial@gmail.com" class="footer-mail">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+      arxxzzofficial@gmail.com
+    </a>
+  </div>
+</footer>
 
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
+/* ---------- LOADER & TYPEWRITER EFFECT ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const textToType = "Arxxzz Setya";
+  const typeTarget = document.getElementById('typewriter-text');
+  let i = 0;
 
+  // Mulai mengetik setelah animasi "Welcome To Website" selesai (sekitar 2.5 detik)
+  setTimeout(() => {
+    const typeInterval = setInterval(() => {
+      if (i < textToType.length) {
+        typeTarget.textContent += textToType.charAt(i);
+        i++;
+      } else {
+        clearInterval(typeInterval);
+      }
+    }, 120); // Kecepatan mengetik (120ms per huruf)
+  }, 2500); 
 
-  // indikator perbaikan berulang (dekoratif)
-  const fill = document.getElementById('fill');
-  const pct = document.getElementById('pct');
-  let p = 0, hold = 0;
-  setInterval(() => {
-    if (hold > 0) { hold--; return; }
-    p += Math.random() * 2.2 + 0.4;
-    if (p >= 100) { p = 100; hold = 18; }
-    fill.style.width = p + '%';
-    pct.textContent = Math.floor(p) + '%';
-    if (p === 100) setTimeout(() => { p = 0; }, 1000);
-  }, 90);
+  // Sembunyikan Loader setelah animasi selesai (sekitar 5 detik dari awal)
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('hidden');
+    setTimeout(() => {
+      loader.style.display = 'none';
+    }, 800); // Waktu transisi fade out CSS
+  }, 5000); 
+});
+
+/* ---------- NAVBAR SCROLL ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- MOBILE MENU ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    burger.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 90 + 'ms';
+    io.observe(el);
+  });
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+/* ---------- YEAR ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
